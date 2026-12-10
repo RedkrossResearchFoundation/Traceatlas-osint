@@ -1,5 +1,11 @@
 # TraceAtlas Automator
 
+> **AI employees:** start with the [AI Employees Guide](AI_EMPLOYEES_GUIDE.md):
+> employee types, `traceatlas-employees doctor`, the `/employees` console page and
+> the roster of all 140 OSINT specialists. Latest status: [Current State](CURRENT_STATE.md).
+> All of these pages are also published as a searchable website at `/docs/`
+> ([how it works](DOCS_SITE.md)).
+
 The supplied TraceAtlas-OSINT/cute source snapshots are preserved and integrated
 through seven case-bound offline actions and linked educational pages. See
 [Archive integration](ARCHIVE_INTEGRATION.md), [delivery ledger](ARCHIVE_DELIVERY_LEDGER.md)
@@ -96,7 +102,7 @@ the shared IntelligenceHub remains 48 records / 34 API implementations.
 - A Supabase schema with tenant RLS, narrow Data API grants, audit events and
   atomic job claiming, plus a separately deployed non-root worker for four
   fixed passive cloud workflows. Vercel never runs scanners or provider keys.
-- A unified capability registry covers all 49 unique reviewed upstream engines with
+- A unified capability registry covers all 52 unique reviewed upstream engines with
   licence-aware adapter, MCP, service, workflow, training and export boundaries.
 - Supplied ZIPs can be hash-audited without extraction or execution; embedded
   documentation is explicitly non-authoritative and duplicates/unsafe members

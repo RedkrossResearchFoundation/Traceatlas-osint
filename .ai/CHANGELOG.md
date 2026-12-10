@@ -1,5 +1,39 @@
 # Program changelog
 
+## Headless portability, hermetic tests and root-archive contracts — 2026-12-11
+
+Baseline (ZIP download, no Git metadata): 1,264 passed / 65 failed / 3 collection errors.
+After repair: full Python suite 1,339 passed, 0 failed (GUI-only tests skip without Tk);
+Node UI/database/browser checks, golden investigations (workforce, 78/78 fabric,
+112/112 enterprise), compile, structure, archive-merge, intelligence-suite and secret scans pass.
+
+- Intelligence worker loads Tk panel modules on Pythons without tkinter through an
+  inert stand-in (`intelligence_v1/headless_tk.py`); pinned module bytes are unchanged.
+  The GUI launcher now reports a clear error when Tk is missing.
+- Tests no longer inherit provider credentials (GITHUB_TOKEN etc.) from the shell.
+- Employee bundle rebuild test tolerates different zlib builds between normal and
+  isolated (-I -S) interpreters while still checking every entry.
+- TypeScript snapshot manifest records the post-import zod 4.6.6 pin (original
+  archive hashes kept under `local_changes`).
+- `scripts/fetch_pinned_sources.sh` restores OpenCTI, recon-ng, its marketplace and
+  SpiderFoot at verified commits for ZIP downloads; setup.sh uses it outside Git.
+  Vendor-dependent tests skip with that instruction when sources are absent.
+- New capability contracts from root archives: TrendRadar (GPL-3.0 MCP, read-only
+  allowlist), Taranis AI (EUPL-1.2 service), TraceLens (no licence, design only).
+  Licence detection now reads the licence title before body mentions. Internal
+  snapshots (TraceAtlas-Automator-main.zip, Enterprise blueprint) are classified
+  as blueprints. Removed a byte-identical duplicate Agent-Reach archive.
+- Fixed a Python 3.13 `re.split` positional-maxsplit deprecation.
+- AI employees: `traceatlas-employees doctor|find|roster|sample`, plain-language
+  profiles for all 140, console `/employees` page with CSRF-protected offline
+  analysis API, `docs/AI_EMPLOYEES_GUIDE.md`, and refreshed README, employee,
+  OSINT, state and index documents. 15 broken documentation links fixed.
+- Documentation website at `/docs/` (public/docs: index.html, docs.css, docs.js,
+  markdown.js) generated from docs/ by `scripts/build_docs_site.py` (`--check` in CI);
+  parser, browser and freshness tests; Vercel rewrites and homepage link.
+
+No live provider was contacted; no source was promoted.
+
 ## Receipt/custody integration repair — 2026-10-06
 
 Base: `5dda70b6b95741227dfc55f51fe1b63fee6c1398`; branch

@@ -9,7 +9,10 @@
     { "source": "/directory/:path*", "destination": "/public/directory/:path*" },
     { "source": "/academy", "destination": "/public/academy/index.html" },
     { "source": "/academy/", "destination": "/public/academy/index.html" },
-    { "source": "/academy/:path*", "destination": "/public/academy/:path*" }
+    { "source": "/academy/:path*", "destination": "/public/academy/:path*" },
+    { "source": "/docs", "destination": "/public/docs/index.html" },
+    { "source": "/docs/", "destination": "/public/docs/index.html" },
+    { "source": "/docs/:path*", "destination": "/public/docs/:path*" }
   ],
   "headers": [
     {

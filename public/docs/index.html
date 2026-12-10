@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TraceAtlas Docs — evidence-first OSINT and AI employees</title>
+  <meta name="description" content="Documentation for TraceAtlas Automator: AI employees, sources, evidence, integrations, security and operations.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a090a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23ee2039' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='22' fill='%23e8e1d8' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/markdown.js" defer></script>
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#/" aria-label="TraceAtlas Docs home">
+      <span class="brand-mark" aria-hidden="true">RK</span>
+      <span class="brand-text"><b>TRACEATLAS</b><small>DOCUMENTATION</small></span>
+    </a>
+    <button class="search-trigger" id="search-open" type="button" aria-haspopup="dialog">
+      <span class="search-glyph" aria-hidden="true"></span>
+      <span class="search-label">Search docs</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <nav class="toplinks" aria-label="Site">
+      <a href="/">Workbench</a>
+      <a href="/directory/">Directory</a>
+      <a href="/academy/">Academy</a>
+      <a id="repo-link" href="https://github.com/shivammittal2403/TraceAtlas-Automator" rel="noreferrer" target="_blank">GitHub ↗</a>
+    </nav>
+    <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme"><span aria-hidden="true"></span></button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner">
+        <label class="filter-label" for="nav-filter">Filter pages</label>
+        <input class="nav-filter" id="nav-filter" type="search" placeholder="Filter by title…" autocomplete="off">
+        <nav id="nav" class="nav-tree"><p class="muted pad">Loading…</p></nav>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main id="main" class="main" tabindex="-1">
+      <div id="view" class="view" aria-live="polite"><div class="loading"><span></span>Loading documentation…</div></div>
+    </main>
+
+    <aside class="toc" id="toc" aria-label="On this page"></aside>
+  </div>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+    <div class="search-panel">
+      <h2 id="search-title" class="sr-only">Search documentation</h2>
+      <div class="search-box">
+        <span class="search-glyph" aria-hidden="true"></span>
+        <input id="search-input" type="search" placeholder="Search the docs: employees, evidence, sources…" autocomplete="off" aria-controls="search-results">
+        <button class="esc" id="search-close" type="button">Esc</button>
+      </div>
+      <div class="search-scopes" id="search-scopes" role="group" aria-label="Limit to category"></div>
+      <ol class="search-results" id="search-results" role="listbox" aria-label="Results"></ol>
+      <p class="search-foot"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+    </div>
+  </div>
+</body>
+</html>

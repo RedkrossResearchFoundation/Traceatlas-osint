@@ -54,7 +54,9 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
       - name: Validate launchers and JavaScript
-        run: bash -n setup.sh start.sh set.sh && node --check public/app.js && node --check public/legacy.js && node --check public/graph-model.js && node --check public/employee.js && node --check src/traceatlas/employee/static/library.js && node --check src/traceatlas/employee/static/agent.js
+        run: bash -n setup.sh start.sh set.sh && node --check public/app.js && node --check public/legacy.js && node --check public/graph-model.js && node --check public/employee.js && node --check src/traceatlas/employee/static/library.js && node --check src/traceatlas/employee/static/agent.js && node --check src/traceatlas/employee/static/employees.js && node --check public/docs/docs.js && node --check public/docs/markdown.js
+      - name: Verify documentation site data is current and parses
+        run: python scripts/build_docs_site.py --check && node --test tests/test_docs_parser.cjs
       - name: Verify graph model and Python export interoperability
         run: node --test tests/test_graph_model.cjs tests/test_target_validation.cjs
       - name: Install pinned local verification tools
@@ -67,6 +69,7 @@ jobs:
           node tests/test_employee_ui.cjs
           node tests/test_archive_ui.cjs
           node tests/test_graph_ui.cjs
+          node tests/test_docs_ui.cjs
       - name: Verify research pack integrity
         run: traceatlas-research status --verify > /dev/null
       - name: Run AI evidence-contract benchmark
