@@ -5,6 +5,7 @@ They run offline without API keys. Review flags in examples deliberately demonst
 conflicts, unknowns and limits; they are not real investigations or verified conclusions.
 
 ~~~console
+python "EMPLOYEES PYTHON.py" sample DNSINT
 python "EMPLOYEES PYTHON.py" analyze DNSINT --input examples/employees/recipes/DNSINT.json
 python "EMPLOYEES PYTHON.py" team --input examples/employees/all140.json --output all140-review.json
 ~~~
@@ -12,6 +13,8 @@ python "EMPLOYEES PYTHON.py" team --input examples/employees/all140.json --outpu
 Use the same field shapes with your authorized supplied evidence. Replace synthetic
 source URNs with its real provenance and preserve stable record/source identifiers.
 For canonical case tasks omit task_id and use the approved lifecycle.
+The console page `http://127.0.0.1:8765/employees` loads the same recipes with
+**Load synthetic sample**. What each employee does: [AI Employees Guide](docs/AI_EMPLOYEES_GUIDE.md#the-140-specialist-employees).
 
 | Employee | Runnable input | Records |
 | --- | --- | ---: |

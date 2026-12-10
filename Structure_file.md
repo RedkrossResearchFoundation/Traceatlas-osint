@@ -1,3 +1,11 @@
+> **Note:** this is the **target** repository blueprint, not the current tree.
+> Several files listed here (for example root `SECURITY.md`, `ROADMAP.md`,
+> `ARCHITECTURE.md`) do not exist yet. For the actual layout and status see
+> [README.md](README.md), [docs/README.md](docs/README.md) and
+> [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md). AI employees live in
+> `src/traceatlas/workforce/` (140 specialists, `employee_readiness.py`) and
+> `src/traceatlas/employee/` (console, `/employees` page).
+
 TraceAtlas-Automator/
 │
 │======================================================================

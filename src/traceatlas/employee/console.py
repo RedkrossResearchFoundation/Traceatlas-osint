@@ -108,6 +108,32 @@ def make_server(workspace: Path, port=8765, *, enabled=None):
                     if url.path == "/api/agent/documents":
                         return self.respond(200, memory.list_documents(case))
                     return self.respond(200, memory.get_run(case, params.get("id", [""])[0]))
+                if url.path in {"/employees", "/employees.js"}:
+                    static = Path(__file__).parent / "static"
+                    name, kind = {
+                        "/employees": ("employees.html", "text/html; charset=utf-8"),
+                        "/employees.js": ("employees.js", "application/javascript; charset=utf-8"),
+                    }[url.path]
+                    return self.respond(200, (static / name).read_bytes(), kind)
+                if url.path in {"/api/employees", "/api/employees/find", "/api/employees/sample",
+                                "/api/employees/procedure"}:
+                    from ..workforce import employee_readiness as staff
+                    params = parse_qs(url.query)
+                    if url.path == "/api/employees":
+                        return self.respond(200, {"schema": "traceatlas.discipline.roster.v1",
+                                                  "employees": staff.roster()})
+                    if url.path == "/api/employees/find":
+                        return self.respond(200, staff.find_employees(params.get("q", [""])[0]))
+                    label = params.get("discipline", [""])[0].strip().upper()
+                    if label not in {row["discipline"] for row in staff.roster()}:
+                        raise ValueError("Unknown employee")
+                    if url.path == "/api/employees/sample":
+                        recipe = staff.load_recipe(label)
+                        if recipe is None:
+                            return self.respond(404, {"error": "No sample input in this installation"})
+                        return self.respond(200, recipe)
+                    from ..workforce.discipline_skills import get_skill_guide
+                    return self.respond(200, get_skill_guide(label))
                 if url.path == "/library.js":
                     raw = (Path(__file__).parent / "static" / "library.js").read_bytes()
                     return self.respond(200, raw, "application/javascript; charset=utf-8")
@@ -153,7 +179,7 @@ def make_server(workspace: Path, port=8765, *, enabled=None):
                 if self.headers.get('Transfer-Encoding') or len(lengths) != 1 or not re.fullmatch(r'[0-9]{1,5}', lengths[0]):
                     raise ValueError('Invalid request framing')
                 length = int(lengths[0])
-                limit = 49152 if self.path == "/api/agent/document" else 16384
+                limit = {"/api/agent/document": 49152, "/api/employees/analyze": 98304}.get(self.path, 16384)
                 if not 0 < length <= limit:
                     raise ValueError('Invalid body size')
                 raw_body = self.rfile.read(length)
@@ -167,6 +193,29 @@ def make_server(workspace: Path, port=8765, *, enabled=None):
                 body = json.loads(raw_body)
                 if not isinstance(body, dict):
                     raise ValueError("Object required")
+                if self.path == "/api/employees/analyze":
+                    # Offline, non-persistent analysis of analyst-supplied records.
+                    if body.get("authorized") is not True:
+                        raise PolicyError("Confirm you are authorized to analyze these records")
+                    from ..workforce.discipline_engines import invoke_employee
+                    from ..workforce.employee_readiness import roster
+                    label = str(body.get("discipline", "")).strip().upper()
+                    if label not in {row["discipline"] for row in roster()}:
+                        raise ValueError("Unknown employee")
+                    data = body.get("input")
+                    if not isinstance(data, dict):
+                        raise ValueError("Input must be a JSON object")
+                    if data.get("discipline", label) != label:
+                        raise ValueError("Input discipline differs from the selected employee")
+                    data = {**data, "discipline": label}
+                    data.setdefault("task_id", "console-" + label.lower())
+                    if not agent_lock.acquire(blocking=False):
+                        return self.respond(409, {"error": "Another local AI task is running"})
+                    try:
+                        result = invoke_employee(data)
+                    finally:
+                        agent_lock.release()
+                    return self.respond(200, result)
                 if self.path == "/api/library/plan":
                     result = shared_library().plan(
                         body.get("objective"), model=body.get("model") or "qwen2.5:7b",

@@ -1,5 +1,16 @@
 # Resume checkpoint
 
+## AI employees ready and headless portability — 2026-12-11
+
+Source: ZIP download (no Git metadata). Baseline 1,264 pass / 65 fail / 3 collection
+errors → now 1,339 pass / 0 fail / 56 skip (`PYTHONPATH=src pytest tests`).
+`traceatlas-employees doctor` → READY (140/140 employees, 140 + 11 procedures,
+0 network/model calls). New: employee doctor/find/roster/sample commands, console
+`/employees` page with offline analysis API, employee profiles, `docs/AI_EMPLOYEES_GUIDE.md`,
+`intelligence_v1/headless_tk.py`, `scripts/fetch_pinned_sources.sh`, capability
+contracts for TrendRadar, Taranis AI and TraceLens. See `.ai/CHANGELOG.md`.
+Nothing was pushed: the GitHub repository was not reachable from this session.
+
 ## Receipt/custody integration repair — 2026-10-06
 
 Base: `5dda70b6b95741227dfc55f51fe1b63fee6c1398`; branch

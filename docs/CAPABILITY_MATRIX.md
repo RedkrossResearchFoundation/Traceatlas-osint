@@ -1,6 +1,6 @@
 # Upstream capability matrix
 
-TraceAtlas 1.9 includes a governed compatibility layer for all 49 unique supplied and
+Since 1.9, TraceAtlas has included a governed compatibility layer; it now covers all 52 unique supplied and
 reviewed upstream projects. The projects are not merged into one unreviewable
 dependency tree. Each stays behind an explicit adapter, MCP, service, workflow,
 training, export or bundled boundary.
@@ -56,6 +56,9 @@ training, export or bundled boundary.
 | Stagehand | Adapter contract | Browser automation and structured extraction | Disabled pending isolated-profile review; no cookie import |
 | STORM | Export | Citation research, outlines and report synthesis | Unverified reports only; upstream agents not bundled |
 | Xalgorix | Design only | Authorised security-testing concepts | Active exploitation cannot be archive-enabled |
+| Taranis AI | Service | News collection, NLP enrichment, story clustering, reports | EUPL-1.2 platform behind its own deployment; source not vendored |
+| TraceLens | Design only | Image provenance, reverse-image planning, OCR clues, timelines | No licence: concepts only; no identification of private people from images |
+| TrendRadar | MCP | Hot-list and RSS aggregation, keyword and trend analysis | GPL-3.0 separate MCP service; read-only tool allowlist, no notification push |
 
 ## Commands
 

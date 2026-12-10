@@ -1,5 +1,9 @@
 # Dedicated discipline employees
 
+> New here? Read the [AI Employees Guide](docs/AI_EMPLOYEES_GUIDE.md) first: it
+> explains every employee type, the readiness check, the browser page and the
+> full roster of 140 specialists with plain-language descriptions.
+
 The new employee runtime executes discipline-specific Python analyzers over
 supplied records. All 140 requested labels have distinct implemented processors. The catalog
 reports the requested and implemented counts from executable handlers. An unimplemented label cannot execute or acquire an
@@ -9,9 +13,21 @@ Install Python 3.10 or newer, then run:
 
 ~~~console
 python -m pip install .
-traceatlas-employees catalog
+traceatlas-employees doctor                        # READY / NOT_READY for all 140, offline
+traceatlas-employees find "bitcoin wallet"         # suggests CRYPTOINT
+traceatlas-employees roster                        # all 140 grouped, with descriptions
+traceatlas-employees sample DNSINT                 # synthetic input showing the record shape
+traceatlas-employees catalog                       # full employee definitions and engine hashes
 traceatlas-employees analyze DNSINT --input examples/employees/dns.json --output dns-review.json
 ~~~
+
+`doctor` exits 0 when every required check passes and 1 otherwise; optional checks
+(workforce flag, local Ollama) show as `WARN`. The same commands run from source with
+`python "EMPLOYEES PYTHON.py" …`.
+
+In the browser, start the console (`TRACEATLAS_WORKFORCE_ENABLED=1 traceatlas employee serve`)
+and open `http://127.0.0.1:8765/employees` to pick an employee, load its sample, paste
+authorized records and run the same offline analysis.
 
 The analyze command returns a deterministic, evidence-linked draft. It makes
 zero network or model calls. Existing live collectors and model providers remain
@@ -47,6 +63,8 @@ traceatlas-employees --workspace .traceatlas approve --task TASK_ID --actor anal
 traceatlas-employees --workspace .traceatlas run --task TASK_ID --authorized
 ~~~
 
+AUTH_ID is `authorization.context_id` from the authorize output; TASK_ID is
+`task.task_id` and RETURNED_DIGEST is the top-level `envelope_digest` in the plan output.
 Persistent input omits task_id; the lifecycle assigns it. The case must match its
 authorization context. The canonical SourceDocument transport limits preserved
 content to 512 KiB, smaller than standalone analysis. The manager command plans
@@ -56,7 +74,7 @@ are enforced by the existing workforce lifecycle. Results remain drafts for revi
 
 The tests exercise nonempty discipline semantics and adversarial inputs, plus
 canonical custody, actual DNS lifecycle, tampering, cancellation, expired leases,
-rollback and idempotency. GitHub Actions runs them on Windows/Linux, Python3.10/3.12.
+rollback and idempotency. GitHub Actions runs them on Windows/Linux, Python 3.10/3.12.
 Local execution is not a claimed validation when the attached process runner is unavailable.
 
 Radio, person, credentials, malware and industrial handlers analyze supplied
@@ -67,7 +85,7 @@ use or industrial control operation is part of these analyzers.
 
 After standalone analysis, a configured local Ollama model can draft interpretations
 and review questions: `traceatlas-employees reason --input dns-review.json --model YOUR_LOCAL_MODEL --authorized`.
-This uses the existing provider router, limits context to100 supplied finding summaries,
+This uses the existing provider router, limits context to 100 supplied finding summaries,
 validates cited finding IDs and keeps model prose separate from deterministic evidence.
 Unavailable models return MODEL_UNAVAILABLE and preserve the deterministic draft.
 Attempt counts include failed requests. Fixture transport tests do not establish that
@@ -90,7 +108,7 @@ measurement, temporal and graph dependencies.
 
 Every employee has a runnable [input recipe](EMPLOYEE_INPUTS.md). The complete
 synthetic acceptance pack is examples/employees/all140.json. Run it with the
-team command to exercise all140 production processors without external services.
+team command to exercise all 140 production processors without external services.
 Downloadable source bundles include all processor code, recipes and semantic tests.
 
 The original launcher also exposes this complete workforce:

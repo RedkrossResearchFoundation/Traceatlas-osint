@@ -1,5 +1,15 @@
 # Highest-priority TODO
 
+## After 2026-12-11 employee readiness work
+
+1. Push this tree to the GitHub repository once access is granted, and let hosted CI
+   (including the Windows matrix and Xvfb panel jobs) confirm the local results.
+2. Add a browser regression for the `/employees` console page to `npm run test:browser`.
+3. Ship employee recipes as package data so `doctor` can smoke-run all 140 from a wheel.
+4. Representative (non-synthetic) evaluation for high-risk employees: IDENTITYINT,
+   USERNAMEINT, PERSONAINT, SANCTIONSINT, BREACHINT.
+5. Existing priorities below remain open.
+
 ## Semantic employee integration — 2026-10-05
 
 Base: `5ad16f01d4e3916dc6f40591c8fcbef2c14c88b8`; branch:

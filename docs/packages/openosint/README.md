@@ -56,8 +56,8 @@ openosint email target@example.com
 One AI-OSINT workflow you can run + a ruthless roundup of what's new, every week.
 **[Subscribe →](https://agentsosint.substack.com)**
 
-![OpenOSINT globe view: an agent investigation triggered from a chat prompt lands as a point on an interactive 3D globe, clicking the point pivots into a follow-up investigation, and the new entity appears in the entity graph](docs/assets/globe-demo.gif)
-*Investigation results land live on the globe — click a point to pivot. [Watch the sharper MP4](docs/assets/globe-demo.mp4).*
+![OpenOSINT globe view: an agent investigation triggered from a chat prompt lands as a point on an interactive 3D globe, clicking the point pivots into a follow-up investigation, and the new entity appears in the entity graph](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/assets/globe-demo.gif)
+*Investigation results land live on the globe — click a point to pivot. [Watch the sharper MP4](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/assets/globe-demo.mp4).*
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenOSINT/OpenOSINT/main/demo/graph-web-demo.gif"
@@ -73,13 +73,13 @@ One AI-OSINT workflow you can run + a ruthless roundup of what's new, every week
 
 <a href="https://www.ip2location.io/?utm_source=openosint&utm_medium=readme&utm_campaign=ip2location" rel="noopener sponsored"><img src="https://raw.githubusercontent.com/OpenOSINT/OpenOSINT/main/assets/sponsors/ip2location-logo.png" alt="IP2Location.io logo" height="40"></a>
 
-**[IP2Location.io](https://www.ip2location.io/?utm_source=openosint&utm_medium=readme&utm_campaign=ip2location)** — powers `search_ip2location` · [Integration guide](docs/integrations/ip2location.md)
+**[IP2Location.io](https://www.ip2location.io/?utm_source=openosint&utm_medium=readme&utm_campaign=ip2location)** — powers `search_ip2location` · [Integration guide](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/integrations/ip2location.md)
 
 > Enhanced IP geolocation, ISP, VPN/Proxy/Tor, and datacenter detection
 
 <a href="https://www.rapidproxy.io/?ref=openosint&utm_source=openosint&utm_medium=readme&utm_campaign=rapidproxy" rel="noopener sponsored"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenOSINT/OpenOSINT/main/assets/sponsors/rapidproxy-dark.png"><img src="https://raw.githubusercontent.com/OpenOSINT/OpenOSINT/main/assets/sponsors/rapidproxy-light.png" alt="RapidProxy logo" width="400"></picture></a>
 
-**[RapidProxy](https://www.rapidproxy.io/?ref=openosint&utm_source=openosint&utm_medium=readme&utm_campaign=rapidproxy)** · [Integration guide](docs/integrations/rapidproxy.md)
+**[RapidProxy](https://www.rapidproxy.io/?ref=openosint&utm_source=openosint&utm_medium=readme&utm_campaign=rapidproxy)** · [Integration guide](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/integrations/rapidproxy.md)
 
 > Reliable Residential Proxies for Data Collection & Automation — 90M+ IPs across 200+ countries. 10% off: RAPID10.
 
@@ -89,7 +89,7 @@ One AI-OSINT workflow you can run + a ruthless roundup of what's new, every week
 
 > TestMu AI (formerly LambdaTest) is an AI-native testing cloud platform built for modern engineering teams. It covers everything from autonomous test creation and fast execution to testing AI agents, chatbots and voice assistants.
 
-_Open: Breach / Compromised-Credential Data · Email / Identity Lookup — see [SPONSORSHIP.md](SPONSORSHIP.md)._
+_Open: Breach / Compromised-Credential Data · Email / Identity Lookup — see [SPONSORSHIP.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/SPONSORSHIP.md)._
 
 <!-- SPONSORS:END -->
 
@@ -402,11 +402,11 @@ without changing anything about them. Opt in with `pip install
 "openosint[graph]"` (Python 3.10+) or `"openosint[graph-dedup]"` (adds
 same_as scoring, needs Python 3.11+), then use it via three MCP tools:
 `graph_export`, `graph_neighbors`, `graph_review_candidates`. See
-[docs/graph.md](docs/graph.md) for the full guide and a worked example.
+[docs/graph.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/graph.md) for the full guide and a worked example.
 
 The same workflow is shown end to end — including the `.ftm` export that
 passes `ftm validate` — in the terminal demo in
-[docs/graph.md](docs/graph.md); the web UI walkthrough is the demo at the top
+[docs/graph.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/graph.md); the web UI walkthrough is the demo at the top
 of this README.
 
 ---
@@ -687,7 +687,7 @@ docker compose run --rm openosint email target@example.com --json
 
 Set `ANTHROPIC_API_KEY` (and optionally `HIBP_API_KEY`, `IPINFO_TOKEN`) in a `.env` file or export them before running `docker compose`. Reports are persisted to `./reports/` via a volume mount.
 
-**DigitalOcean App Platform:** see [`.do/app.yaml`](.do/app.yaml) for App Platform configuration.
+**DigitalOcean App Platform:** see [`.do/app.yaml`](https://github.com/OpenOSINT/OpenOSINT/blob/main/do/app.yaml) for App Platform configuration.
 
 ## Integrations
 
@@ -732,7 +732,7 @@ Set `ANTHROPIC_API_KEY` (and optionally `HIBP_API_KEY`, `IPINFO_TOKEN`) in a `.e
   Keep them updated yourself; OpenOSINT does not patch or vet them.
 - **The entity graph module (`openosint[graph]`) is additive, not
   authoritative.** `same_as` links are scored candidates for human review,
-  not verified identity matches — see [docs/graph.md](docs/graph.md).
+  not verified identity matches — see [docs/graph.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/graph.md).
 - **The AI agent can only call the 20 tools above.** It cannot browse the
   open web freely, run arbitrary code, or invent data — every finding comes
   from a real tool call, but the agent's tool selection can still be wrong
@@ -751,9 +751,9 @@ OpenOSINT is used by OSINT practitioners, security researchers, and developers a
 
 **Featured Integration** ($2,000/year or $220/month): recommended/default provider for one tool category, exclusive. Logo + badge across README, docs, CLI banner, and Web UI. One vendor per category.
 
-Current sponsors and open categories are listed in the sponsor block at the top of this README. Full media kit, pricing, and the referral funnel: [SPONSORSHIP.md](SPONSORSHIP.md).
+Current sponsors and open categories are listed in the sponsor block at the top of this README. Full media kit, pricing, and the referral funnel: [SPONSORSHIP.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/SPONSORSHIP.md).
 
-[Open Collective](https://opencollective.com/openosint_oss) · [commercial@openosint.tech](mailto:commercial@openosint.tech?subject=OpenOSINT%20Sponsorship%20Inquiry) · [SPONSORSHIP.md](SPONSORSHIP.md)
+[Open Collective](https://opencollective.com/openosint_oss) · [commercial@openosint.tech](mailto:commercial@openosint.tech?subject=OpenOSINT%20Sponsorship%20Inquiry) · [SPONSORSHIP.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/SPONSORSHIP.md)
 
 ## Affiliate program
 
@@ -764,11 +764,11 @@ Good fit for OSINT/infosec newsletter authors, security YouTube channels, and to
 
 ## Commercial License & Support
 
-OpenOSINT is free and MIT-licensed for everyone — personal projects, commercial products, SaaS, and closed-source are all covered with no purchase required. Organizations that additionally need a vendor contract, written warranty, indemnification, SLA, or priority support for procurement and compliance can purchase a commercial plan. Three tiers available from €300/year — see [COMMERCIAL.md](./COMMERCIAL.md) for full details and pricing. Contact: [commercial@openosint.tech](mailto:commercial@openosint.tech?subject=OpenOSINT%20Commercial%20Plan%20Inquiry).
+OpenOSINT is free and MIT-licensed for everyone — personal projects, commercial products, SaaS, and closed-source are all covered with no purchase required. Organizations that additionally need a vendor contract, written warranty, indemnification, SLA, or priority support for procurement and compliance can purchase a commercial plan. Three tiers available from €300/year — see [COMMERCIAL.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/COMMERCIAL.md) for full details and pricing. Contact: [commercial@openosint.tech](mailto:commercial@openosint.tech?subject=OpenOSINT%20Commercial%20Plan%20Inquiry).
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, integration registration checklist, and coding conventions. Please read [DISCLAIMER.md](DISCLAIMER.md) before contributing.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/CONTRIBUTING.md) for the development workflow, integration registration checklist, and coding conventions. Please read [DISCLAIMER.md](DISCLAIMER.md) before contributing.
 
 ### Regenerating the demo GIF/MP4
 
@@ -779,7 +779,7 @@ make demo                              # record -> encode -> write docs/assets/d
 git add docs/assets/demo-web-graph.*
 ```
 
-See [`scripts/record-demo/README.md`](scripts/record-demo/README.md) for full prerequisites and pipeline details.
+See [`scripts/record-demo/README.md`](https://github.com/OpenOSINT/OpenOSINT/blob/main/scripts/record-demo/README.md) for full prerequisites and pipeline details.
 
 ## Maintainer
 

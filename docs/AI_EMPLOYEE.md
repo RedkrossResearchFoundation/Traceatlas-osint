@@ -1,5 +1,9 @@
 # TraceAtlas evidence-led AI Employee
 
+> This page covers the **research employee** (assign → decide → run). For the 140
+> specialist employees, the console `/employees` page and the readiness check, see
+> the [AI Employees Guide](AI_EMPLOYEES_GUIDE.md).
+
 ## Delivered scope
 
 The Employee turns a research objective into a bounded, reviewable workflow. It

@@ -140,7 +140,7 @@ OpenOSINT adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   same_as deduplication, and a human review queue. It sits alongside the
   existing Entity Correlation Graph without changing anything about it, and
   is entirely opt-in behind two new extras. See
-  [docs/graph.md](docs/graph.md) for the full guide.
+  [docs/graph.md](https://github.com/OpenOSINT/OpenOSINT/blob/main/docs/graph.md) for the full guide.
   - `pip install "openosint[graph]"` (Python 3.10+) enables entity mapping,
     the append-only store, and two new MCP tools: `graph_export` (streams
     the graph as newline-delimited FtM entity JSON, with support for

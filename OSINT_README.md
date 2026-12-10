@@ -1,6 +1,10 @@
 # OSINT Python: 140 requested names
 
-Requires Python 3.10 or newer. Download the `TraceAtlas_OSINT_Python` artifact from the PR's **OSINT platform contracts** run, extract it, and run these commands in the extracted folder. The same commands work from the repository:
+> Looking for the AI employees that analyze your records? See the
+> [AI Employees Guide](docs/AI_EMPLOYEES_GUIDE.md). This page covers the native
+> 140-name module launcher.
+
+Requires Python 3.10 or newer. Download the `TraceAtlas_OSINT_Python` artifact from the PR's **OSINT platform contracts** run, extract it, and run these commands in the extracted folder. The same commands work from the repository (on Linux/macOS use `python3`):
 
 ```powershell
 python "OSINT PYTHON.py" list
@@ -37,6 +41,12 @@ Every result records `requested_discipline`, `canonical_id`, `route_kind`, `exec
 `NETWORKINT` concerns relationships and maps to the relationship handler. `NETINT` concerns network infrastructure. METADATAINT, MOBILEINT and POLICYINT are not equated with similarly spelled measurement, movement or political-intelligence modules.
 
 ## Repairs
+
+- Panel modules that build a Tk window at import time now load on Pythons
+  without Tk (servers, containers, minimal builds). The worker installs an inert
+  `tkinter` stand-in only when the real one is missing; planning never opens a
+  window and the pinned module bytes are unchanged. Opening a GUI panel without
+  Tk reports a clear error.
 
 - Windows no longer fails on the POSIX-only `resource` import. Child audit restrictions and parent wall-clock deadlines remain active. POSIX applies available CPU, memory, file-size and descriptor limits; Windows does not claim those hard limits.
 - Worker JSON uses UTF-8 bytes on every platform, preserving Hindi and other non-Latin records even with legacy terminal encodings.

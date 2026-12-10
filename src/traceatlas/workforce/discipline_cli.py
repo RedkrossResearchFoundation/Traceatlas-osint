@@ -20,6 +20,15 @@ def _parser():
     parser.add_argument("--workspace", type=Path, default=Path(".traceatlas"))
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("catalog", help="List requested and actually implemented employees")
+    doctor = commands.add_parser("doctor", help="Check that every employee works on this machine (offline)")
+    doctor.add_argument("--skip-recipes", action="store_true", help="Skip running each employee on its sample")
+    doctor.add_argument("--no-ollama", action="store_true", help="Do not probe the local Ollama endpoint")
+    find = commands.add_parser("find", help="Suggest employees for a plain-language need")
+    find.add_argument("query", nargs="+")
+    find.add_argument("--limit", type=int, default=8)
+    commands.add_parser("roster", help="Compact list of all employees grouped by discipline family")
+    sample = commands.add_parser("sample", help="Print an employee's synthetic sample input")
+    sample.add_argument("discipline")
     commands.add_parser("capabilities", help="Map native handlers, skills, recipes and test definitions")
     commands.add_parser("coordinate-skills", help="Validate installed manager and team lead procedures")
     coordinated_skill = commands.add_parser("coordinate-skill", help="Read an inert coordination employee procedure")
@@ -102,6 +111,18 @@ def _parser():
 def execute(args):
     if args.command == "catalog":
         return employee_catalog()
+    if args.command in {"doctor", "find", "roster", "sample"}:
+        from .employee_readiness import doctor, find_employees, load_recipe, roster
+        if args.command == "doctor":
+            return doctor(run_recipes=not args.skip_recipes, probe_ollama=not args.no_ollama)
+        if args.command == "find":
+            return find_employees(" ".join(args.query), limit=args.limit)
+        if args.command == "roster":
+            return {"schema": "traceatlas.discipline.roster.v1", "employees": roster()}
+        recipe = load_recipe(args.discipline)
+        if recipe is None:
+            raise ValueError("No sample input is shipped for " + args.discipline.upper())
+        return recipe
     if args.command == "capabilities":
         from .discipline_capabilities import capability_catalog
         return capability_catalog()
@@ -218,7 +239,10 @@ def execute(args):
 
 def main(argv=None):
     try:
-        _emit(execute(_parser().parse_args(argv)))
+        result = execute(_parser().parse_args(argv))
+        _emit(result)
+        if isinstance(result, dict) and result.get("schema") == "traceatlas.discipline.doctor.v1":
+            return 0 if result["status"] == "READY" else 1
         return 0
     except (ValueError, TypeError, KeyError, PolicyError) as exc:
         _emit({"status": "ERROR", "error": str(exc)}, sys.stderr)

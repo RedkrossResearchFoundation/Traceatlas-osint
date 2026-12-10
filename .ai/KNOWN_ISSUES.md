@@ -1,5 +1,16 @@
 # Known issues and blockers
 
+## 2026-12-11 status
+
+| ID | State | Note |
+|---|---|---|
+| ENV-OPENCTI-001 | RESOLVED for ZIP downloads | `scripts/fetch_pinned_sources.sh` restores the pinned commit; tests skip with that hint when absent. |
+| ENV-TK-001 | RESOLVED | Intelligence worker loads panel modules without Tk via `headless_tk`; real GUI tests still need Tk + display. |
+| TEST-ENV-LEAK-001 | RESOLVED | Tests clear provider credentials (GITHUB_TOKEN etc.) before running. |
+| BUNDLE-ZLIB-001 | RESOLVED | Bundle rebuild check compares entries when isolated-mode zlib differs. |
+| EMP-WHEEL-001 | OPEN (minor) | Employee recipes are not package data; `doctor` from an installed wheel warns and skips the recipe smoke run. |
+| GIT-PUSH-002 | OPEN | This session could not reach the TraceAtlas GitHub repository; changes were delivered as a ZIP. |
+
 ## Semantic employee integration — 2026-10-05
 
 Base: `5ad16f01d4e3916dc6f40591c8fcbef2c14c88b8`; branch:

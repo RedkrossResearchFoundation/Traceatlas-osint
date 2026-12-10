@@ -1,5 +1,9 @@
 # TraceAtlas local AI employee: integrated skills, OSINT catalogue and Ollama
 
+> The same console also serves the 140 OSINT specialist employees at
+> `http://127.0.0.1:8765/employees`. Overview of all employee types:
+> [AI Employees Guide](../AI_EMPLOYEES_GUIDE.md).
+
 ## What is actually wired
 
 The existing `traceatlas employee serve` command serves the **same** protected
