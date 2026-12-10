@@ -3,7 +3,7 @@
   "source_archive": "OSINT_Tool-main(2).zip",
   "source_archive_sha256": "3fbba0ed5987097b026a47c0003f5ed0d28f2d15be3a0f8b6f357044b669e87b",
   "file_count": 221,
-  "total_bytes": 960263,
+  "total_bytes": 960243,
   "files": [
     {
       "path": ".env.example",
@@ -647,8 +647,8 @@
     },
     {
       "path": "packages/entities/package.json",
-      "size": 555,
-      "sha256": "70a8723e8a87893bd311087b0fbea9282e3d87ca39523830d59e322c77834162"
+      "size": 554,
+      "sha256": "3aab5a6ba067c43e7491d865105f9b66277b26239a6e9298785ba3f04ef8599a"
     },
     {
       "path": "packages/entities/tsconfig.json",
@@ -702,8 +702,8 @@
     },
     {
       "path": "packages/schemas/package.json",
-      "size": 963,
-      "sha256": "766fc2c4996c0e523222da1fd30586b467cc2c35bff856156abe8b2a72760c41"
+      "size": 962,
+      "sha256": "9514122deee3286314ab9472b699c35ce82d3b4eba04f63a2b9f70d691e60d59"
     },
     {
       "path": "packages/schemas/src/__tests__/observation.test.ts",
@@ -772,8 +772,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "size": 75077,
-      "sha256": "4e8854cfa41ddcc75ae167e31f2a6d9aaae760669766830a73b0a9632396e31e"
+      "size": 75061,
+      "sha256": "819a32e645790e7d7de55c7cd2cb13c6408e81ff189176ad7fd08318e25ff0d4"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -802,8 +802,8 @@
     },
     {
       "path": "services/core/package.json",
-      "size": 837,
-      "sha256": "8eed603cf0971ab102d7f99370c700f27ffa3ed06ad73cfe98d02a2f55692dbb"
+      "size": 836,
+      "sha256": "e6f10c62a6068cd5943796f1d205e7def6b3d42dce2bf2535f4fb0702297319a"
     },
     {
       "path": "services/core/prisma/migrations/0001_init/migration.sql",
@@ -927,8 +927,8 @@
     },
     {
       "path": "services/evidence/package.json",
-      "size": 611,
-      "sha256": "5612942b2b1f97bc2d6a0291fb55ec4a1821edfbb3b64074d43d475e79c274ea"
+      "size": 610,
+      "sha256": "d69eaf8efce4f54fff5f44d8966990aa9ffd4fbac27e3f130f79323605fe62b1"
     },
     {
       "path": "services/evidence/src/__tests__/hash.test.ts",
@@ -1109,6 +1109,38 @@
       "path": "turbo.json",
       "size": 321,
       "sha256": "f30caf95b4dae591ae05f78e1dfa16feae18ff6657ae02e1d89997e68b97def2"
+    }
+  ],
+  "local_changes": [
+    {
+      "path": "packages/entities/package.json",
+      "archive_size": 555,
+      "archive_sha256": "70a8723e8a87893bd311087b0fbea9282e3d87ca39523830d59e322c77834162",
+      "reason": "zod dependency pinned to 4.6.6 after import"
+    },
+    {
+      "path": "packages/schemas/package.json",
+      "archive_size": 963,
+      "archive_sha256": "766fc2c4996c0e523222da1fd30586b467cc2c35bff856156abe8b2a72760c41",
+      "reason": "zod dependency pinned to 4.6.6 after import"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "archive_size": 75077,
+      "archive_sha256": "4e8854cfa41ddcc75ae167e31f2a6d9aaae760669766830a73b0a9632396e31e",
+      "reason": "zod dependency pinned to 4.6.6 after import"
+    },
+    {
+      "path": "services/core/package.json",
+      "archive_size": 837,
+      "archive_sha256": "8eed603cf0971ab102d7f99370c700f27ffa3ed06ad73cfe98d02a2f55692dbb",
+      "reason": "zod dependency pinned to 4.6.6 after import"
+    },
+    {
+      "path": "services/evidence/package.json",
+      "archive_size": 611,
+      "archive_sha256": "5612942b2b1f97bc2d6a0291fb55ec4a1821edfbb3b64074d43d475e79c274ea",
+      "reason": "zod dependency pinned to 4.6.6 after import"
     }
   ]
 }

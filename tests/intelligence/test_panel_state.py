@@ -7,6 +7,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from traceatlas.addons.intelligence_v1.headless_tk import tk_available
+
+if not tk_available():  # real Tk only; the headless stand-in cannot draw panels
+    raise unittest.SkipTest("Native Tk verification requires a Python built with tkinter")
+
 from traceatlas.addons.intelligence_v1.modules import orgint, osint
 
 

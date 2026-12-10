@@ -4,7 +4,10 @@ import io
 import tempfile
 from pathlib import Path
 
-from traceatlas.addons.osint_v1.search_discovery.providers.duckduckgo import _decode_href
+try:
+    from traceatlas.addons.osint_v1.search_discovery.providers.duckduckgo import _decode_href
+except ModuleNotFoundError as exc:  # optional provider clients (httpx etc.)
+    raise unittest.SkipTest("Optional provider dependency missing: " + str(exc.name))
 
 
 class ArchiveProviderParserTests(unittest.TestCase):

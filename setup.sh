@@ -30,8 +30,13 @@ touch "$LOG_FILE"
 if [[ "${TRACEATLAS_SKIP_OPENCTI_SOURCE:-0}" != "1" && -f "$ROOT_DIR/.gitmodules" && ! -f "$OPENCTI_SOURCE/manifest.json" ]]; then
   if command -v git >/dev/null 2>&1; then
     info "Fetching the pinned OpenCTI connector source..."
-    if ! git -C "$ROOT_DIR" submodule update --init --depth 1 -- third_party/opencti-connectors >>"$LOG_FILE" 2>&1; then
-      warn "OpenCTI connector source could not be fetched; the TraceAtlas core will remain available."
+    if git -C "$ROOT_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+      git -C "$ROOT_DIR" submodule update --init --depth 1 -- third_party/opencti-connectors >>"$LOG_FILE" 2>&1 \
+        || warn "OpenCTI connector source could not be fetched; the TraceAtlas core will remain available."
+    else
+      # ZIP downloads carry no submodule pins; fetch the verified commit directly.
+      bash "$ROOT_DIR/scripts/fetch_pinned_sources.sh" opencti-connectors >>"$LOG_FILE" 2>&1 \
+        || warn "OpenCTI connector source could not be fetched; the TraceAtlas core will remain available."
     fi
   else
     warn "Git is unavailable, so the optional OpenCTI connector source was not fetched."

@@ -17,6 +17,9 @@ def main():
     item = contract(args.module)
     if not item.get("gui_entry"):
         parser.error("This module has no Tk panel; use the canonical archive intelligence action")
+    from .headless_tk import tk_available
+    if not tk_available():
+        parser.error("tkinter is not installed in this Python; install Tk (e.g. python3-tk) to open panels")
     module = importlib.import_module("traceatlas.addons.intelligence_v1.modules." + item["id"])
     app = getattr(module, item["gui_entry"])()
     app.mainloop()

@@ -30,7 +30,7 @@ class CapabilityTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_all_analyzed_repositories_are_registered(self):
-        self.assertEqual(len(CAPABILITIES), 49)
+        self.assertEqual(len(CAPABILITIES), 52)
         for name in ("agent-reach", "crawl4ai", "firecrawl-mcp", "mcp-maigret",
                      "osint-mcp-server", "openosint", "browser-use"):
             self.assertIn(name, CAPABILITIES)
@@ -41,10 +41,20 @@ class CapabilityTests(unittest.TestCase):
         self.assertFalse(CAPABILITIES["gpt-researcher"].executable)
         self.assertIn("not vendored", CAPABILITIES["firecrawl"].restriction)
 
+    def test_root_archive_tools_have_safe_contracts(self):
+        self.assertFalse(CAPABILITIES["tracelens"].executable)
+        self.assertIn("no-face-identification", CAPABILITIES["tracelens"].safety)
+        self.assertEqual(CAPABILITIES["taranis-ai"].integration, "service")
+        self.assertIn("not vendored", CAPABILITIES["taranis-ai"].restriction)
+        trendradar = CAPABILITIES["trendradar"]
+        self.assertEqual(trendradar.protocol, "mcp")
+        self.assertIn("search_news", trendradar.allowed_tool_prefixes)
+        self.assertFalse(any("config" in tool or "notif" in tool for tool in trendradar.allowed_tool_prefixes))
+
     def test_doctor_is_secret_safe(self):
         encoded = json.dumps(self.hub.doctor())
         self.assertNotIn("API_KEY=", encoded)
-        self.assertEqual(self.hub.doctor()["upstream_engines"], 49)
+        self.assertEqual(self.hub.doctor()["upstream_engines"], 52)
 
     def test_ingest_requires_authorization_and_consent(self):
         export = self.root / "agent.json"

@@ -58,8 +58,14 @@ ARCHIVE_ROUTES: tuple[tuple[re.Pattern[str], str | None], ...] = tuple(
         (r"^skopia", "skopia"),
         (r"^stagehand", "stagehand"),
         (r"^storm", "storm"),
+        (r"^taranis-ai", "taranis-ai"),
         (r"^threatwatch", "threatwatch"),
+        (r"^tracelens", "tracelens"),
         (r"^traceatlas[_-]9of10[_-]blueprint", None),
+        # Internal planning material and an older snapshot of this repository.
+        (r"^traceatlas[_-]enterprise[_-]blueprint", None),
+        (r"^traceatlas[_-]automator", None),
+        (r"^trendradar", "trendradar"),
         (r"^watcher", "watcher"),
         (r"^xalgorix", "xalgorix"),
         (r"^zettelforge", "zettelforge"),
@@ -88,6 +94,15 @@ def _detect_license(text: str) -> str | None:
     lowered = text.lower()
     if "non-commercial license" in lowered or "noncommercial license" in lowered:
         return "NON-COMMERCIAL"
+    # Decide by the licence title first: the GPL-3.0 body mentions the Affero
+    # licence (section 13) and the EUPL appendix lists AGPL as compatible.
+    heading = lowered[:600]
+    if "european union public licence" in heading:
+        return "EUPL-1.2"
+    if "gnu affero general public license" in heading:
+        return "AGPL-3.0"
+    if "gnu general public license" in heading and "version 3" in heading:
+        return "GPL-3.0"
     if "gnu affero general public license" in lowered:
         return "AGPL-3.0"
     if "apache license" in lowered and "version 2.0" in lowered:

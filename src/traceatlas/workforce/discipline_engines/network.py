@@ -584,7 +584,7 @@ def mailint(ctx: AnalysisContext):
         if any(not value.startswith("v=spf1") for value in spfs):
             raise ValueError("SPF version missing")
         terms = spfs[0].split()[1:] if len(spfs) == 1 else []
-        lookup_terms = [value for value in terms if re.split(r"[:=/]", value.lstrip("+-~?"), 1)[0]
+        lookup_terms = [value for value in terms if re.split(r"[:=/]", value.lstrip("+-~?"), maxsplit=1)[0]
                         in {"include", "a", "mx", "ptr", "exists", "redirect"}]
         all_terms = [value for value in terms if value.lstrip("+-~?") == "all"]
         permissive = any(value in {"all", "+all"} for value in all_terms)

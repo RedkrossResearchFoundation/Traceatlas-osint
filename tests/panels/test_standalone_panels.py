@@ -9,8 +9,13 @@ import wave
 from pathlib import Path
 import socket
 import sys
-import tkinter as tk
 import unittest
+
+from traceatlas.addons.intelligence_v1.headless_tk import tk_available
+
+if not tk_available():  # real Tk only; the headless stand-in cannot draw panels
+    raise unittest.SkipTest("Standalone panel tests require a Python built with tkinter")
+import tkinter as tk  # noqa: E402
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]

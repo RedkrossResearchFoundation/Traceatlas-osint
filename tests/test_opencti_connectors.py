@@ -13,6 +13,9 @@ from traceatlas.policy import PolicyError
 
 REPO = Path(__file__).resolve().parents[1]
 VENDOR = REPO / "third_party" / "opencti-connectors"
+needs_vendor = unittest.skipUnless(
+    any(VENDOR.iterdir()) if VENDOR.is_dir() else False,
+    "Pinned OpenCTI source not checked out; run scripts/fetch_pinned_sources.sh opencti-connectors")
 
 
 class OpenCTIConnectorTests(unittest.TestCase):
@@ -46,6 +49,7 @@ class OpenCTIConnectorTests(unittest.TestCase):
         encoded = json.dumps(shodan)
         self.assertNotIn("ChangeMe", encoded)
 
+    @needs_vendor
     def test_plan_requires_authority_and_never_executes(self):
         with self.assertRaises(PolicyError):
             self.catalog.plan(
@@ -60,6 +64,7 @@ class OpenCTIConnectorTests(unittest.TestCase):
         self.assertIn("OPENCTI_TOKEN", plan["missing_env_names"])
         self.assertEqual(plan["launch_command"][:2], ["docker", "compose"])
 
+    @needs_vendor
     def test_plan_reports_credential_names_without_reading_values(self):
         marker = "must-never-appear-in-plan"
         with patch.dict("os.environ", {"OPENCTI_TOKEN": marker}, clear=True):
@@ -69,6 +74,7 @@ class OpenCTIConnectorTests(unittest.TestCase):
         self.assertIn("OPENCTI_TOKEN", plan["configured_env_names"])
         self.assertNotIn(marker, json.dumps(plan))
 
+    @needs_vendor
     def test_doctor_keeps_upstream_and_traceatlas_verification_separate(self):
         result = self.catalog.doctor(VENDOR)
         self.assertEqual(result["catalogued_connectors"], 308)

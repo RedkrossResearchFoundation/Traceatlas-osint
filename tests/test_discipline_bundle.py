@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
@@ -98,6 +99,19 @@ class DisciplineBundleTests(unittest.TestCase):
         rebuilt = self.python_json("scripts/build_employee_bundle.py", "--output", str(output))
         self.assertEqual(rebuilt["status"], "CREATED")
         self.assertEqual(rebuilt["file_count"], self.report["file_count"])
+        with zipfile.ZipFile(output) as fresh, zipfile.ZipFile(self.archive) as original:
+            self.assertEqual(
+                [(i.filename, i.date_time, i.external_attr, i.CRC, i.file_size) for i in fresh.infolist()],
+                [(i.filename, i.date_time, i.external_attr, i.CRC, i.file_size) for i in original.infolist()])
+        # Deflate output is only byte-stable across one zlib build. Isolated
+        # mode (-I -S) can load a different zlib than the test process does
+        # (for example zlib-ng from site-packages), so compare whole-archive
+        # bytes only when both interpreters use the same implementation.
+        child_zlib = subprocess.run(
+            [sys.executable, "-I", "-S", "-c", "import zlib;print(zlib.ZLIB_RUNTIME_VERSION)"],
+            capture_output=True, text=True, timeout=60).stdout.strip()
+        if child_zlib != zlib.ZLIB_RUNTIME_VERSION:
+            self.skipTest("Different zlib builds in isolated mode; entry contents verified above")
         self.assertEqual(rebuilt["sha256"], self.report["sha256"])
         self.assertEqual(hashlib.sha256(output.read_bytes()).hexdigest(), self.report["sha256"])
         self.assertEqual(output.read_bytes(), self.archive.read_bytes())

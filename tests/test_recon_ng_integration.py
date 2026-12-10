@@ -19,6 +19,7 @@ from traceatlas.integrations.recon_ng import (
 )
 
 APPROVED = "recon/domains-hosts/certificate_transparency"
+MARKETPLACE = Path(__file__).resolve().parents[1] / "third_party" / "recon-ng-marketplace" / "modules"
 
 
 class ReconNgIntegrationTests(unittest.TestCase):
@@ -127,6 +128,7 @@ class ReconNgIntegrationTests(unittest.TestCase):
             self.runner.run("case-1","recon-ng","domain","example.org",
                             authorized=True,options={"module":APPROVED,"case":"../../escape"})
 
+    @unittest.skipUnless(MARKETPLACE.is_dir(), "Pinned recon-ng marketplace not checked out; run scripts/fetch_pinned_sources.sh recon-ng-marketplace")
     def test_end_to_end_mocked_workspace_event_ingestion(self):
         self._make_marketplace()
         market=self.root/"marketplace"

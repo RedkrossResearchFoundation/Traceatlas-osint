@@ -52,7 +52,7 @@ employee where an existing deterministic service is superior.
 | 12 built-in deterministic collectors | `src/traceatlas/collectors.py` | REPOSITORY VERIFIED |
 | 34 external-tool contracts and 5 profiles | `src/traceatlas/integrations/registry.py` | REPOSITORY VERIFIED; installation varies |
 | 37 intelligence sources, 23 marked live | `src/traceatlas/intelligence/sources.py` | Contract presence verified; provider execution is runtime-specific |
-| 49 governed upstream capability contracts | `src/traceatlas/capabilities/registry.py` | Registry verified; only 26 are executable by policy and readiness is separate |
+| 52 governed upstream capability contracts | `src/traceatlas/capabilities/registry.py` | Registry verified; only 28 are executable by policy and readiness is separate |
 | 187 IntelOwl module catalog rows | `src/traceatlas/intelligence/modules.py` | Catalog verified; remote enablement and target compatibility are required |
 | 308 pinned OpenCTI connector packages | `src/traceatlas/data/opencti_connectors.json`, `third_party/opencti-connectors` | Integrity/catalog verified; execution disabled |
 | 28 analyst procedures | `src/traceatlas/employee/skills.py` | IMPLEMENTED as procedures, not autonomous employees |
@@ -72,7 +72,7 @@ employee where an existing deterministic service is superior.
 | Spider/correlation | `spider/` | IMPLEMENTED | Typed events → bounded event graph | Core and graph tests | Depth/event caps and provenance; not a canonical temporal knowledge graph |
 | External tools | `integrations/` | IMPLEMENTED boundary | `ToolSpec` + argv → normalized events | Integration, lock and drift tests | Source health and evidence records; installed/runtime coverage is deployment-specific |
 | Intelligence hub | `intelligence/` | IMPLEMENTED/PARTIAL | `SourceSpec` + exact identifier → normalized record | Provider-contract, transport and intelligence tests | Source runs, retry/circuit state and health; source independence is not modeled |
-| Capability hub | `capabilities/` | PARTIALLY_IMPLEMENTED | Export/MCP/service/staged-file contracts | Capability and archive-audit tests | 49 contracts; registry readiness can exceed actually verified execution |
+| Capability hub | `capabilities/` | PARTIALLY_IMPLEMENTED | Export/MCP/service/staged-file contracts | Capability and archive-audit tests | 52 contracts; registry readiness can exceed actually verified execution |
 | MCP client | `capabilities/mcp.py` | IMPLEMENTED client | MCP stdio request → allowlisted tool result | Real fixture handshake test | Evidence preserved; no TraceAtlas domain MCP server exposing the requested business capabilities |
 | OpenCTI suite | `opencti_connectors.py`, data/submodule | IMPLEMENTED catalog, DOCUMENTED_ONLY runtime | Connector ID → non-executing plan | 8,275-file integrity verification and catalog tests | 308 disabled packages; no live OpenCTI execution proof |
 | Evidence store | `evidence.py` | IMPLEMENTED | File → content-addressed copy, DB row, chained ledger | Evidence and bundle tests | Strong integrity/replay primitive; lacks full canonical `EvidenceObject` metadata/versioning |

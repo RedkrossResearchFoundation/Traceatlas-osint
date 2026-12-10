@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import urlparse
 
+from hermetic_env import clear_provider_credentials
 from traceatlas.db import CaseDB
 from traceatlas.evidence import EvidenceStore
 from traceatlas.employee.autonomous import AutonomousInvestigator, executable_skills
@@ -21,6 +22,7 @@ from traceatlas.employee.brief import digest
 
 class InvestigationTests(unittest.TestCase):
     def setUp(self):
+        clear_provider_credentials(self)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)

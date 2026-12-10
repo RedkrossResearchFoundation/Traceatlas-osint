@@ -13,9 +13,11 @@ machine-readable result is `docs/SUPPLIED_ARCHIVE_AUDIT.json`.
 - 3 byte-identical copies were detected: GeoCLIP, Geo Sleuth and GPT Researcher.
 - 4 archives contain symbolic-link entries (Apify MCP, SearXNG, Stagehand and
   Watcher). They are recorded but rejected for automatic archive acceptance.
-- 49 unique capability contracts are now represented: 10 adapters, 10 MCP
-  boundaries, 8 services, 7 exports, 7 design-only entries, 4 workflows, one
-  catalogue, one training boundary and one bundled integration.
+- 52 unique capability contracts are now represented: 10 adapters, 11 MCP
+  boundaries, 9 services, 7 exports, 8 design-only entries, 4 workflows, one
+  catalogue, one training boundary and one bundled integration. TrendRadar
+  (MCP), Taranis AI (service) and TraceLens (design only) were added from the
+  repository-root archives on 2026-12-11.
 
 ## Meaning of integrated
 

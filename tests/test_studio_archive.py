@@ -22,8 +22,15 @@ class StudioArchiveTests(unittest.TestCase):
             with patch.object(ASSEMBLER, "HERE", Path(directory)), patch.object(ASSEMBLER, "OUTPUT", target):
                 ASSEMBLER.assemble()
             # Preserve the existing CLI self-test, while making accidental collection fail.
+            headless = ROOT / "src/traceatlas/addons/intelligence_v1/headless_tk.py"
             bootstrap = (
                 "import runpy,socket,sys\n"
+                # Headless Pythons lack Tk; Studio panels are never drawn in --self-test.
+                "try:\n    import tkinter\n"
+                "except ImportError:\n"
+                "    import importlib.util as _u\n"
+                f"    _s=_u.spec_from_file_location('_headless_tk', {str(headless)!r})\n"
+                "    _m=_u.module_from_spec(_s); _s.loader.exec_module(_m); _m.install()\n"
                 "def forbidden(*a,**k): raise AssertionError('Offline self-test attempted network')\n"
                 "socket.create_connection=forbidden\n"
                 "socket.socket.connect=forbidden\n"

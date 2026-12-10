@@ -90,6 +90,24 @@ class ZipWorkbenchTests(unittest.TestCase):
         self.assertEqual(report["summary"]["blocked_staging"], 1)
         self.assertFalse(self.stage.exists())
 
+    def test_licence_title_wins_over_body_mentions(self):
+        from traceatlas.capabilities.archive import _detect_license
+        gpl = ("GNU GENERAL PUBLIC LICENSE\n Version 3, 29 June 2007\n" + "x\n" * 400
+               + "13. Use with the GNU Affero General Public License.\n")
+        eupl = ("EUROPEAN UNION PUBLIC LICENCE v. 1.2\n" + "x\n" * 400
+                + "Appendix: GNU Affero General Public License (AGPL) v. 3\n")
+        self.assertEqual(_detect_license(gpl), "GPL-3.0")
+        self.assertEqual(_detect_license(eupl), "EUPL-1.2")
+        self.assertEqual(_detect_license("GNU AFFERO GENERAL PUBLIC LICENSE\nVersion 3"), "AGPL-3.0")
+
+    def test_new_root_tools_and_internal_snapshots_are_routed(self):
+        from traceatlas.capabilities.archive import _route
+        self.assertEqual(_route("TrendRadar-master.zip"), ("trendradar", "registered-boundary"))
+        self.assertEqual(_route("taranis-ai-master.zip"), ("taranis-ai", "registered-boundary"))
+        self.assertEqual(_route("TraceLens-main.zip"), ("tracelens", "registered-boundary"))
+        self.assertEqual(_route("TraceAtlas-Automator-main.zip"), (None, "blueprint"))
+        self.assertEqual(_route("TraceAtlas-Enterprise-Blueprint-2026-09-30.zip"), (None, "blueprint"))
+
 
 if __name__ == "__main__":
     unittest.main()

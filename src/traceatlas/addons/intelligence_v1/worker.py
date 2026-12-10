@@ -251,7 +251,11 @@ def main():
     # Fixed source path, independent of CWD, PYTHONPATH and user input.
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     from traceatlas.addons.intelligence_v1.registry import catalog, contract
+    from traceatlas.addons.intelligence_v1.headless_tk import install as install_headless_tk
     item = contract(request["module"])
+    # Panel modules define Tk classes at import time; planning never opens a
+    # window, so headless runtimes get an inert stand-in instead of ImportError.
+    install_headless_tk()
     sys.meta_path.insert(0, PinnedModules(catalog()))
     restrict_process()
     with redirect_stdout(BoundedText()), redirect_stderr(BoundedText()):

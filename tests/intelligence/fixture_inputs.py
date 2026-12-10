@@ -4,6 +4,11 @@ import inspect
 from dataclasses import fields, MISSING
 from typing import get_type_hints, get_origin
 
+from traceatlas.addons.intelligence_v1.headless_tk import install as install_headless_tk
+
+# Panel modules import tkinter at module level; headless CI uses an inert stand-in.
+install_headless_tk()
+
 
 def fixture(item):
     module = importlib.import_module("traceatlas.addons.intelligence_v1.modules." + item["id"])
