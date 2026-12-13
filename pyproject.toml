@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceatlas-automator"
+version = "1.11.0"
+description = "Evidence-first, AI-assisted and analyst-in-the-loop OSINT workflow automation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "RedKross Research Foundation"}]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.2.0,<3"]
+
+[project.scripts]
+traceatlas = "traceatlas.cli:main"
+traceatlas-worker = "traceatlas.worker_cli:main"
+traceatlas-research = "traceatlas.research_cli:main"
+traceatlas-osint = "traceatlas.osint_cli:main"
+traceatlas-employees = "traceatlas.workforce.discipline_cli:main"
+traceatlas-zips = "traceatlas.capabilities.zip_workbench:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"traceatlas.skills" = ["procedures/*/SKILL.md", "coordination/*/SKILL.md"]
+"traceatlas.employee" = ["static/*.html", "static/*.js", "static/*.css"]
+"traceatlas.research.data" = ["*.json", "*.jsonl.gz"]
+"traceatlas.benchmark_data" = ["*.json"]
+"traceatlas.employee.data" = ["*.json"]
+"traceatlas.data" = ["*.json"]
+"traceatlas.workforce.data" = ["*.json"]
+"traceatlas.addons.cute_v1" = ["LICENSE"]
+"traceatlas.addons.osint_v1" = ["NOTICE"]
+"traceatlas.addons.intelligence_v1" = ["catalog.json", "NOTICE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

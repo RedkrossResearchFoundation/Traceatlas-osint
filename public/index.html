@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RedKross TraceAtlas and OpenOSINT fusion console for authorised defensive research.">
+  <title>RedKross — TraceAtlas × OpenOSINT</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/graph-model.js" defer></script>
+  <script src="/target-validation.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/employee.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="shell nav">
+    <a class="brand" href="/" aria-label="RedKross home">
+      <span class="brand-mark" aria-hidden="true"><span>RK</span></span>
+      <span><b>REDKROSS</b><small>RESEARCH FOUNDATION</small></span>
+    </a>
+    <div class="status"><i aria-hidden="true"></i> <span id="platform-status">PLANNER ONLINE · NO SCAN EXECUTION</span></div>
+  </header>
+
+  <main>
+    <section class="shell hero">
+      <div class="eyebrow"><span>01</span> AUTHORISED INTELLIGENCE SYSTEM</div>
+      <h1>Two engines.<br><em>One evidence trail.</em></h1>
+      <p class="hero-copy">TraceAtlas governance meets the preserved OpenOSINT engine. Build a lawful local workflow, correlate evidence, and keep every conclusion reviewable.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#planner">BUILD A LOCAL PLAN <span>↗</span></a>
+        <a class="button ghost" href="https://github.com/shivammittal2403/TraceAtlas-Automator" rel="noreferrer">VIEW SOURCE</a>
+        <a class="button ghost legacy-link" href="/legacy">OPEN LEGACY DIRECTORY</a>
+        <a class="button ghost" href="/directory/">OSINT RESOURCE GUIDE</a>
+        <a class="button ghost" href="/academy/">TRACEATLAS ACADEMY</a>
+      </div>
+      <div class="rail" aria-label="Platform metrics">
+        <div><strong data-metric="playbooks">40</strong><span>PLAYBOOKS</span></div>
+        <div><strong data-metric="external_adapters">34</strong><span>ADAPTERS</span></div>
+        <div><strong data-metric="governed_modules">187</strong><span>GOVERNED MODULES</span></div>
+        <div><strong data-metric="intelligence_sources">29</strong><span>INTEL SOURCES</span></div>
+        <div><strong data-metric="spider_modules">9</strong><span>SPIDER MODULES</span></div>
+        <div><strong data-metric="research_papers">4096</strong><span>RESEARCH PAPERS</span></div>
+      </div>
+    </section>
+
+    <section class="shell engines" aria-labelledby="engines-title">
+      <div class="section-heading">
+        <div><span class="kicker">SYSTEM / FUSION</span><h2 id="engines-title">Built to work together.</h2></div>
+        <p>Both codebases remain independently auditable. A narrow bridge joins them only where authorization, provenance and redaction can be enforced.</p>
+      </div>
+      <div class="engine-grid">
+        <article class="engine-card red">
+          <span class="card-index">A</span><div class="engine-icon">TA</div>
+          <h3>TraceAtlas</h3><p>Cases, 40 governed playbooks, SpiderFoot-style event correlation, evidence custody, reports and controlled external adapters.</p>
+          <ul><li>Dependency-free core</li><li>Bounded passive pivots</li><li>Fact / inference separation</li></ul>
+        </article>
+        <div class="join" aria-hidden="true"><span>+</span></div>
+        <article class="engine-card pale">
+          <span class="card-index">B</span><div class="engine-icon">OS</div>
+          <h3>OpenOSINT 2.29</h3><p>The upstream MIT package preserved beside TraceAtlas and installed into its own isolated runtime.</p>
+          <ul><li>20 upstream tools</li><li>Allowlisted direct commands</li><li>Redacted evidence bridge</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="planner" class="planner-wrap">
+      <div class="shell planner-grid">
+        <div class="planner-intro">
+          <span class="kicker">LOCAL COMMAND PLANNER</span>
+          <h2>Plan here.<br>Run on your machine.</h2>
+          <p>Your target stays in this browser. The Vercel API receives only target type, engine choice and authorization confirmation.</p>
+          <div class="boundary"><b>LOCAL PLANNER BOUNDARY</b><span>No scans · target remains in this browser · no API keys</span></div>
+        </div>
+        <form id="plan-form" class="planner" novalidate>
+          <div class="field-row">
+            <label><span>Target type</span><select id="target-type" name="target_type">
+              <option value="domain">Domain</option><option value="ip">IP address</option>
+              <option value="url">URL</option><option value="email">Email</option>
+              <option value="username">Username</option><option value="hash">File hash</option>
+            </select></label>
+            <label><span>Engine</span><select id="engine" name="engine">
+              <option value="fusion">Fusion — both</option><option value="traceatlas">TraceAtlas</option>
+              <option value="openosint">OpenOSINT bridge</option>
+            </select></label>
+          </div>
+          <label><span>Authorised target</span><input id="target" name="target" autocomplete="off" spellcheck="false" placeholder="example.com" required></label>
+          <label class="check"><input id="authorized" type="checkbox" required><span>I confirm I own this asset or have explicit permission / subject consent.</span></label>
+          <button class="button primary submit" type="submit">GENERATE COMMAND PLAN <span>↗</span></button>
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="result" class="shell result" hidden>
+        <div class="result-head"><div><span class="kicker">READY / LOCAL EXECUTION</span><h3 id="result-title">Command plan</h3></div><span id="privacy-badge">TARGET NEVER SENT</span></div>
+        <ol id="commands" class="commands"></ol>
+        <p class="result-note">Review each command and provide required provider credentials through documented environment variables—never command-line flags.</p>
+      </div>
+    </section>
+
+    <section id="control-plane" class="shell control-plane" aria-labelledby="control-title">
+      <div class="section-heading">
+        <div><span class="kicker">OPTIONAL / AUTHENTICATED</span><h2 id="control-title">Case control plane.</h2></div>
+        <p>Enrol organisation-owned assets, queue fixed passive workflows and review evidence-backed graph records. Collection runs only in an isolated worker.</p>
+      </div>
+      <div id="control-disabled" class="control-notice" hidden>Cloud control is not configured. The local planner remains fully available.</div>
+      <form id="login-form" class="control-card login-card" hidden>
+        <h3>Analyst sign-in</h3>
+        <label><span>Email</span><input id="login-email" type="email" autocomplete="username" required></label>
+        <label><span>Password</span><input id="login-password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <button class="button primary" type="submit">SIGN IN</button><p id="login-error" class="form-error" role="alert"></p>
+      </form>
+      <div id="workspace" hidden>
+        <div class="workspace-head"><span id="analyst-label">Authenticated analyst</span><button id="logout" class="button ghost" type="button">SIGN OUT</button></div>
+        <p id="workspace-error" class="form-error" role="alert"></p>
+        <div class="control-grid">
+          <form id="organisation-form" class="control-card"><h3>1. Organisation</h3><label><span>Name</span><input id="organisation-name" maxlength="120" required></label><button class="button primary" type="submit">CREATE</button></form>
+          <form id="case-form" class="control-card"><h3>2. Case</h3><label><span>Organisation</span><select id="case-organisation" required></select></label><label><span>Title</span><input id="case-title" maxlength="160" required></label><label><span>Lawful purpose</span><textarea id="case-purpose" maxlength="1000" required></textarea></label><button class="button primary" type="submit">OPEN CASE</button></form>
+          <form id="asset-form" class="control-card"><h3>3. Owned asset</h3><label><span>Organisation</span><select id="asset-organisation" required></select></label><label><span>Label</span><input id="asset-label" maxlength="120" required></label><label><span>Type</span><select id="asset-type"><option value="domain">Domain</option><option value="ip">Public IP</option><option value="url">Public URL</option><option value="hash">File hash</option></select></label><label><span>Value</span><input id="asset-value" maxlength="2048" required></label><label><span>Authority basis</span><select id="asset-basis"><option value="owned_asset">Owned asset</option><option value="written_authorization">Written authorization</option></select></label><label class="check"><input id="asset-authorized" type="checkbox" required><span>I confirm this asset is owned or covered by written authorization.</span></label><button class="button primary" type="submit">ENROL</button></form>
+          <form id="job-form" class="control-card"><h3>4. Passive job</h3><label><span>Case</span><select id="job-case" required></select></label><label><span>Owned asset</span><select id="job-asset" required></select></label><label class="check"><input id="job-authorized" type="checkbox" required><span>I authorize this bounded passive workflow.</span></label><button class="button primary" type="submit">QUEUE JOB</button></form>
+        </div>
+        <div class="workspace-panels">
+          <article class="control-card investigation-card" id="employee-panel">
+            <span class="kicker">AI EMPLOYEE / HUMAN DECISIONS</span>
+            <h3>Evidence-led research desk</h3>
+            <p>Turn stored case evidence into observations, competing scenarios and next checks. Methodology references guide analysis; they are not evidence about your subject.</p>
+            <form id="employee-form">
+              <label><span>Case</span><select id="employee-case" required></select></label>
+              <label><span>Workstream</span><select id="employee-mode"><option value="osint">OSINT research</option><option value="pt">PT evidence review</option></select></label>
+              <label><span>What decision are you preparing?</span><textarea id="employee-objective" minlength="10" maxlength="1000" placeholder="Assess reported public service exposure and identify what needs corroboration." required></textarea></label>
+              <button class="button primary" type="submit" id="employee-build">BUILD DECISION BRIEF</button>
+            </form>
+            <p id="employee-status" role="status" aria-live="polite">Select a case with collected evidence. This desk analyses stored records; collection uses the existing approved job workflow.</p>
+            <p id="employee-error" class="form-error" role="alert"></p>
+            <div id="employee-result" hidden>
+              <div id="employee-summary" class="boundary"></div>
+              <div class="employee-columns">
+                <section><h4>Source observations</h4><div id="employee-facts"></div></section>
+                <section><h4>Scenarios and insights</h4><div id="employee-scenarios"></div></section>
+              </div>
+              <details><summary>Skills, references and coverage gaps</summary><div id="employee-knowledge"></div></details>
+              <div class="review-actions">
+                <button class="button primary" type="button" id="employee-queue">SEND TO MY REVIEW QUEUE</button>
+                <button class="button ghost" type="button" id="employee-download">EXPORT BRIEF JSON</button>
+              </div>
+              <p>Accepting an analysis records your decision. It does not authorize or execute a scan.</p>
+            </div>
+          </article>
+          <article class="control-card investigation-card"><h3>Investigation workspace</h3><select id="investigation-case"></select><div id="investigation-summary"><p class="empty-state">Select a case.</p></div><div id="investigation-coverage" class="investigation-coverage" aria-label="Source coverage"></div><div id="investigation-timeline"></div></article>
+          <article class="control-card"><h3>Jobs</h3><div id="job-list"></div></article>
+          <article class="control-card graph-card"><h3>Evidence graph</h3>
+            <label><span>Cloud case</span><select id="graph-case"></select></label>
+            <label><span>Or open a local TraceAtlas JSON export (stays in this browser)</span><input id="graph-import" type="file" accept=".json,application/json"></label>
+            <div class="graph-controls">
+              <label><span>Search label</span><input id="graph-query" maxlength="500" placeholder="Domain or entity"></label>
+              <label><span>Classification</span><select id="graph-class"><option value="">All</option><option value="observed">Observed</option><option value="inference">Inference</option><option value="model-output">Model output</option><option value="unclassified">Unclassified</option></select></label>
+              <label><span>Minimum confidence</span><input id="graph-confidence" type="number" min="0" max="100" value="0"></label>
+              <label><span>Layout</span><select id="graph-layout"><option value="layered">Layered</option><option value="grid">Grid</option><option value="radial">Radial</option></select></label>
+              <label><span>Path from</span><select id="graph-from"></select></label>
+              <label><span>Path to</span><select id="graph-to"></select></label>
+              <button id="graph-path" class="button ghost" type="button">FIND DIRECTED PATH</button>
+            </div>
+            <p id="graph-status" class="empty-state" role="status" aria-live="polite"></p>
+            <p id="graph-empty" class="empty-state">Select a case or import an export.</p>
+            <svg id="case-graph" viewBox="0 0 800 420" role="img" aria-label="Case evidence graph"></svg>
+            <div id="graph-details" class="graph-details" aria-live="polite"></div>
+          </article>
+          <article class="control-card"><h3>Human review queue</h3><select id="review-case"></select><div id="review-list"><p class="empty-state">Select a case.</p></div><form id="review-decision-form" hidden><input id="review-task" type="hidden"><label><span>Decision rationale</span><textarea id="review-rationale" minlength="10" maxlength="2000" required></textarea></label><div class="review-actions"><button id="review-accept" class="button primary" type="submit" value="accepted">ACCEPT</button><button id="review-reject" class="button ghost" type="submit" value="rejected">REJECT</button></div></form></article>
+          <article class="control-card"><h3>Case notes</h3><form id="note-form"><select id="notes-case" required></select><label><span>Classification</span><select id="note-classification"><option value="fact">Observed fact</option><option value="analysis">Analysis</option><option value="question">Question</option></select></label><label><span>Note</span><textarea id="note-body" maxlength="4000" required></textarea></label><button class="button primary" type="submit">ADD NOTE</button></form><div id="note-list"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell safeguards">
+      <span class="kicker">OPERATING STANDARD</span><h2>Evidence over assumptions.</h2>
+      <div class="guard-grid">
+        <article><span>01</span><h3>Permission first</h3><p>Every network or identity workflow requires explicit authorization and the relevant ownership or consent attestation.</p></article>
+        <article><span>02</span><h3>Minimise data</h3><p>Contacts, credentials, precise home locations and identifiers are redacted or excluded from normalized evidence.</p></article>
+        <article><span>03</span><h3>Analyst review</h3><p>Matches and AI output are leads—not identity claims, attribution, guilt or proof.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><div class="brand compact"><span class="brand-mark"><span>RK</span></span><span><b>REDKROSS</b></span></div><p>Defensive research infrastructure · v<span id="version">1.11.0</span></p></footer>
+</body>
+</html>
